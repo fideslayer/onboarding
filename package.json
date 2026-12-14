@@ -5,6 +5,9 @@
   "type": "module",
   "description": "Public agent-readable onboarding skill for FidesLayer",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
   "scripts": {
     "test": "node --test",
     "lint": "eslint .",
