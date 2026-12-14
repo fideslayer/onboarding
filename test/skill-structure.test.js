@@ -1,19 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = path.join(import.meta.dirname, "..");
 const skill = readFileSync(path.join(root, "SKILL.md"), "utf8");
 
 function frontmatter(text) {
-  const match = text.match(/^---\n([\s\S]*?)\n---\n/);
+  const match = text.match(/^---\n(?<body>[\s\S]*?)\n---\n/);
   assert.ok(match, "SKILL.md must start with a YAML frontmatter block");
   const fields = {};
-  for (const line of match[1].split("\n")) {
-    const m = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
-    if (m) fields[m[1]] = m[2].trim();
+  for (const line of match.groups.body.split("\n")) {
+    const field = line.match(/^(?<key>[a-zA-Z0-9_-]+):\s*(?<value>.*)$/);
+    if (field) fields[field.groups.key] = field.groups.value.trim();
   }
   return fields;
 }

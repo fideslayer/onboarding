@@ -1,16 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = path.join(import.meta.dirname, "..");
 const SKIP_DIRS = new Set(["node_modules", ".git"]);
 
-function walk(dir, files = []) {
-  for (const entry of readdirSync(dir)) {
+function walk(directory, files = []) {
+  for (const entry of readdirSync(directory)) {
     if (SKIP_DIRS.has(entry)) continue;
-    const full = path.join(dir, entry);
+    const full = path.join(directory, entry);
     const st = statSync(full);
     if (st.isDirectory()) walk(full, files);
     else files.push(full);
