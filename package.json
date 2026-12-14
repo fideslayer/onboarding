@@ -6,6 +6,12 @@
   "description": "Public agent-readable onboarding skill for FidesLayer",
   "license": "MIT",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-agent": "^3.1.0"
   }
 }

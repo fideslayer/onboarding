@@ -1,10 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = path.join(import.meta.dirname, "..");
 const readme = readFileSync(path.join(root, "README.md"), "utf8");
 
 const EXACT_PROMPT =
@@ -16,7 +15,7 @@ test("README contains exactly one text codeblock", () => {
 });
 
 test("README's codeblock is the exact canonical prompt", () => {
-  const block = readme.match(/```text\n([\s\S]*?)```/)[1].trim();
+  const block = readme.match(/```text\n(?<body>[\s\S]*?)```/).groups.body.trim();
   assert.equal(block, EXACT_PROMPT);
 });
 
@@ -26,7 +25,9 @@ test("README references the raw SKILL.md URL and the public repo link", () => {
 });
 
 test("README does not reference any other github.com/fideslayer/* repo", () => {
-  const matches = [...readme.matchAll(/github\.com\/fideslayer\/([a-zA-Z0-9._-]+)/g)].map((m) => m[1]);
+  const matches = [...readme.matchAll(/github\.com\/fideslayer\/(?<repo>[a-zA-Z0-9._-]+)/g)].map(
+    (match) => match.groups.repo
+  );
   for (const name of matches) {
     assert.equal(name.replace(/[).,]+$/, ""), "onboarding", `unexpected repo reference: fideslayer/${name}`);
   }
